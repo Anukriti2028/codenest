@@ -1,0 +1,251 @@
+\documentclass{beamer}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\UseRawInputEncoding
+
+% Cannot enable in Xelatex
+\usepackage{pgfpages}
+% \setbeameroption{hide notes} % Only slides
+% \setbeameroption{show only notes} % Only notes
+% \setbeameroption{show notes on second screen}
+
+% other packages
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,listings,stackengine}
+
+%% Enable only in Xelatex
+% \usepackage{pstricks}
+
+\author{Supriya Dubey}
+\title{Detection of Covid and Related Diseases using Medical Images}
+\subtitle{Semester Progress Presentation}
+\institute [Supervised by: Dr. Pritee Parwekar] {Computer Science Department\\SRM Institute of Science and Technology \\ Ghaziabad}
+\date{\today}
+\usepackage{QUT}
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{deepred}{rgb}{0.6,0,0}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{halfgray}{gray}{0.55}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+
+\begin{document}
+
+ \begin{frame}
+    \titlepage
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=0.3\linewidth]{logo.jpg}
+        \end{center}
+    \end{figure}
+    
+    \begin{note}
+        {Introduce your self}
+    \end{note}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks]
+    \tableofcontents
+\end{frame}
+
+\section{Abstract}
+
+\begin{frame}{Abstract}
+   Artificial intelligence (AI) driven by machine learning (ML) algorithms is a branch in computer science that is rapidly gaining popularity within the healthcare sector. Recent regulatory approvals of AI-driven companion diagnostics and other products are glimmers of a future in which these tools could play a key role by defining the way medicine will be practiced. Nowadays, developments in high-tech have led to the emergence of Image Processing (IP) and Artificial Intelligence (AI) applications in the healthcare industry. 
+   This research focuses on automated detection of various health diseases using latest digital technologies. The proposed approaches are expected to yield the outcomes with faster and accurate detection and predictions of diseases through the radio-graphs and various other features discovered for analysis.
+\end{frame}
+
+\section{Introduction}
+
+\begin{frame}{Introduction}
+    \begin{itemize}
+        \item Rapid proliferation of Internet technology and handheld devices has opened up new avenues for online healthcare system. 
+
+        \item There are instances where online medical help or healthcare advice is easier or faster to grasp than real world help.
+
+        \item People often feel reluctant to go to hospital or physician on minor symptoms
+        
+        \item However, in many cases, these minor symptoms may trigger major health hazards.
+        
+        \item As online health advice is easily reachable, it can be a great head start for users. 
+        
+        \item Moreover, existing online health care systems suffer from lack of reliability and accuracy
+
+    \end{itemize}
+\end{frame}
+
+\section{Motivation}
+
+\begin{frame}{Motivation}
+    \begin{itemize}
+        \item Digital Technologies aims to mimic human cognitive functions.
+        \item It is bringing a paradigm shift to healthcare, powered by increasing availability of healthcare data and rapid progress of analytic techniques. 
+        \item Major disease areas that use AI tools include COVID-19, cancer, neurology and cardiology. 
+        \item The healthcare sector produces large amounts of data in terms of images, patient data, and so on that helps to identify patterns and make predictions.
+    \end{itemize}
+    
+\end{frame}
+
+\section{Objectives}
+
+\begin{frame}{Objectives}
+    \begin{itemize}
+         
+         \item To provide a web platform to predict the occurrences of disease on the basis of various symptoms. The user can select various symptoms or radiographs and can find the diseases with their probabilistic figures. 
+         \item To develop a system to detect and predict health diseases with greater accuracy as early diagnosis of disease may control the death rate by providing medical help within time.
+          
+     \end{itemize}
+    
+\end{frame}
+
+\section{Literature Review}
+ \begin{frame}{Literature Review}
+   \begin{table}[ht]
+\centering
+\resizebox{\textwidth}{!}{\begin{tabular}{rlrrrrrrr}
+\hline
+Study & Type of Images & Number of Cases                                                                             & Method Used                                                     & Accuracy (\%) \\
+Ioannis et al. {[}2{]}      & Chest X-ray    & \begin{tabular}[c]{@{}l@{}}224 COVID-19(+)\\ 700 Pneumonia\\ 504 Healthy\end{tabular}       & VGG-19                                                          & 93.48         \\
+Wang and Wong {[}3{]}       & Chest X-ray    & \begin{tabular}[c]{@{}l@{}}53 COVID-19(+)\\ 5526 COVID-19 (−)\\ 8066 Healthy\end{tabular}   & COVID-Net                                                       & 92.4          \\
+Sethy and Behra {[}4{]}     & Chest X-ray    & \begin{tabular}[c]{@{}l@{}}25 COVID-19(+)\\ 25 COVID-19 (−)\end{tabular}                    & ResNet50+ SVM                                                   & 95.38         \\
+Hemdan et al. {[}5{]}       & Chest X-ray    & \begin{tabular}[c]{@{}l@{}}25 COVID-19(+)\\ 25 Normal\end{tabular}                          & COVIDX-Net                                                      & 90.0          \\
+Narin et al. {[}6{]}        & Chest X-ray    & \begin{tabular}[c]{@{}l@{}}50 COVID-19(+)\\ 50 COVID-19 (−)\end{tabular}                    & \begin{tabular}[c]{@{}l@{}}Deep CNN\\    ResNet-50\end{tabular} & 98            \\
+Ying et al. {[}7{]}         & Chest CT       & \begin{tabular}[c]{@{}l@{}}777 COVID-19(+)\\ 708 Healthy\end{tabular}                       & DRE-Net                                                         & 86            \\
+Wang et al. {[}8{]}         & Chest CT       & \begin{tabular}[c]{@{}l@{}}195 COVID-19(+)\\ 258 COVID-19(−)\end{tabular}                   & M-Inception                                                     & 82.9          \\
+Zheng et al. {[}9{]}        & Chest CT       & \begin{tabular}[c]{@{}l@{}}313 COVID-19(+)\\ 229 COVID-19(−)\end{tabular}                   & UNet+3D Deep Network                                            & 90.8          \\
+Xu et al. {[}10{]}           & Chest CT       & \begin{tabular}[c]{@{}l@{}}219 COVID-19(+)\\ 224 Viral pneumonia\\ 175 Healthy\end{tabular} & ResNet + Location Attention                                     & 86.7                 
+%\hline
+        \end{tabular}}
+     \caption{Existing Approaches for COVID-19 Detection} 
+   \end{table} 
+\end{frame}
+
+\section{Summary of Existing Approaches}
+\begin{frame}{Summary of Existing Approaches}
+  \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=1.0\linewidth]{summary.jpg}
+        \end{center}
+         \caption{Summary of the Existing Approaches for Detection of Covid-19}
+   \end{figure}
+ \end{frame}
+ 
+
+\section{Problem Statement}
+\begin{frame}{Problem Statement}
+ For disease outbreak detection, the public-health community has historically relied on the watchful eyes of doctors and other health-care workers, who have reported individual cases or clusters of cases of particular diseases to health-care and other authorities. The increased availability of electronic health-care data, however, raises the possibility of more automated and earlier outbreak detection and subsequent intervention. This research will focus on early detection and prediction of various health diseases rapidly and with greater accuracy.
+ 
+\end{frame}
+
+\section{Work Plan for Addressing the Problem}
+ \begin{frame}{Work Plan for Addressing the Problem}
+  \begin{table}[ht]
+   \centering
+     \resizebox{\textwidth}{!}{\begin{tabular}{rlrrrrrrr}
+      \hline
+{\color[HTML]{333333} \textbf{Duration}}   & \textbf{Planned Activities}                                                                                      \\
+Jan 20 - Jul 20  & Course completion                                                                                   \\
+Jul 20 - Dec 20  & Extensive   literature review  \\
+Jan 21 - Jun 21  & Identifying   the research gap and research objective  publish a   survey research paper                                                                         \\
+Jul 21 - Dec 21  & Work on Methodology   and Research Tools     \\
+Jan 22 - Jun 22   & Write Research Papers                                                                                             \\
+Jun 22 - Dec 22 & Write Research Papers  \\
+
+Jan 23 - Jun 23 & Start writing of   thesis and thesis submission  
+     
+    \end{tabular}}
+   \caption{Work Plan for addressing the problem} 
+  \end{table} 
+\end{frame}
+
+\section{Comprehensive Viva}
+\begin{frame}{Comprehensive Viva}
+ The Comprehensive Viva was completed on 15-07-2021 with the suggestion to specify a disease to work upon.
+ 
+\end{frame}
+\section{Road Map for the Approach}
+\begin{frame}{Road Map for the Approach}
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=0.6\linewidth]{method.jpg}
+        \end{center}
+        \caption{Road-map for various health diseases}
+    \end{figure}
+   
+ \end{frame}
+ 
+
+ \section{Propose Methodology II }
+\begin{frame}{Propose Methodology}
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=1.0\linewidth]{covid.jpg}
+        \end{center}
+         \caption{Proposed Methodology for Detection of Covid-19 }
+    \end{figure}
+ \end{frame}
+
+\section{Research Publications}
+
+\begin{frame}{Research Publications}
+   Dubey Supriya, and Pritee Parwekar. "Combating COVID-19 Through Emerging Digital Technologies." In Data Engineering and Intelligent Computing, pp. 141-149. Springer, Singapore, 2021.
+   
+\end{frame}
+
+\section{Research under progress}
+
+\begin{frame}{Research under progress}
+    \begin{itemize}
+    \item  A novel approach for early detection of COVID-19 using Radiographs
+   \item Impact of COVID-19 on cardiovascular diseases.
+    \end{itemize}
+    
+\end{frame}
+
+\section{References}
+\begin{frame}[allowframebreaks]{References}
+\begin{thebibliography}{100} % 100 is a random guess of the total number of
+%references
+\bibitem{1} Salim, Nareen OM, and Adnan Mohsin Abdulazeez. "Human diseases detection based on machine learning algorithms: A review." International Journal of Science and Business 5, no. 2 (2021): 102-113.
+\bibitem{2} Eleni, Mylona, Margellou Evangelia, Kranidioti Eleftheria, Vlachakos Vasilios, Sypsa Vana, Sakka Vissaria, Balis Evangelos, and Kalomenidis Ioannis. "Clinical features and outcomes of hospitalized COVID-19 patients in a low burden region." Pathogens and Global Health 115, no. 4 (2021): 243-249.
+\bibitem{3} Wang, Linda, Zhong Qiu Lin, and Alexander Wong. "Covid-net: A tailored deep convolutional neural network design for detection of covid-19 cases from chest x-ray images." Scientific Reports 10, no. 1 (2020): 1-12.
+\bibitem{4} Sethy, Prabira Kumar, and Santi Kumari Behera. "Detection of coronavirus disease (covid-19) based on deep features." (2020).
+\bibitem{5} Hemdan, Ezz El-Din, Marwa A. Shouman, and Mohamed Esmail Karar. "Covidx-net: A framework of deep learning classifiers to diagnose covid-19 in x-ray images." arXiv preprint arXiv:2003.11055 (2020).
+\bibitem{6} Narin, Ali, Ceren Kaya, and Ziynet Pamuk. "Automatic detection of coronavirus disease (covid-19) using x-ray images and deep convolutional neural networks." Pattern Analysis and Applications (2021): 1-14.
+\bibitem{7} He, Xin, Shihao Wang, Guohao Ying, Jiyong Zhang, and Xiaowen Chu. "Efficient Multi-objective Evolutionary 3D Neural Architecture Search for COVID-19 Detection with Chest CT Scans." arXiv preprint arXiv:2101.10667 (2021).
+\bibitem{8} Dong, Di, Zhenchao Tang, Shuo Wang, Hui Hui, Lixin Gong, Yao Lu, Zhong Xue et al. "The role of imaging in the detection and management of COVID-19: a review." IEEE reviews in biomedical engineering 14 (2020): 16-29.
+\bibitem{9} Zheng, Chuansheng, Xianbo Deng, Qing Fu, Qiang Zhou, Jiapei Feng, Hui Ma, Wenyu Liu, and Xinggang Wang. "Deep learning-based detection for COVID-19 from chest CT using weak label." MedRxiv (2020).
+\bibitem{10} Xu, Buyun, Yangbo Xing, Jiahao Peng, Zhaohai Zheng, Weiliang Tang, Yong Sun, Chao Xu, and Fang Peng. "Chest CT for detecting COVID-19: a systematic review and meta-analysis of diagnostic accuracy." European radiology 30 (2020): 5720-5727.
+\bibitem{11} Magni, P., I. Cecchini, M. Fortunati, M. Biroli, K. Massaroni, E. Folco, D. Giudice, M. Montebelli, and G. Ciancamerla. "Web discussions on cardiovascular diseases: assessing the impact of COVID-19 pandemic. An Italian prospective analysis." European Journal of Preventive Cardiology 28, no. Supplement1 (2021): zwab061-441.
+\bibitem{12} Gori, Tommaso, Jos Lelieveld, and Thomas Münzel. "Perspective: cardiovascular disease and the Covid-19 pandemic." Basic research in cardiology 115, no. 3 (2020): 1-4.
+\bibitem{13} Chassagnon, Guillaume, Maria Vakalopoulou, Enzo Battistella, Stergios Christodoulidis, Trieu-Nghi Hoang-Thi, Severine Dangeard, Eric Deutsch et al. "AI-Driven CT-based quantification, staging and short-term outcome prediction of COVID-19 pneumonia." arXiv preprint arXiv:2004.12852 (2020).
+\bibitem{14} Jain U. (2020). Effect of COVID-19 on the Organs. Cureus, 12(8), e9540. https://doi.org/10.7759/cureus.9540
+\bibitem{15} Dubey Supriya, and Pritee Parwekar. "Combating COVID-19 Through Emerging Digital Technologies." In Data Engineering and Intelligent Computing, pp. 141-149. Springer, Singapore, 2021.
+\end{thebibliography}
+\end{frame}
+
+    
+
+
+\begin{frame}
+    \begin{center}
+        {\Huge\calligra Thanks!}
+    \end{center}
+\end{frame}
+
+\end{document}

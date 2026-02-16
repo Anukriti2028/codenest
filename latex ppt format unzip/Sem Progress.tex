@@ -1,0 +1,237 @@
+\documentclass{beamer}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\UseRawInputEncoding
+
+% Cannot enable in Xelatex
+\usepackage{pgfpages}
+% \setbeameroption{hide notes} % Only slides
+% \setbeameroption{show only notes} % Only notes
+% \setbeameroption{show notes on second screen}
+
+% other packages
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,listings,stackengine}
+
+%% Enable only in Xelatex
+% \usepackage{pstricks}
+
+\author{Student Name1\\ Student Name2\\Student Name3\\Student Name4}
+\title{Title of the Project}
+\subtitle{Review 1 Presentation}
+\institute [Supervised by: GUIDE NAME] {Department of Computer Science & Information Technology \\KIET Group of Institutions \\ Ghaziabad}
+\date{\today}
+\usepackage{QUT}
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{deepred}{rgb}{0.6,0,0}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{halfgray}{gray}{0.55}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+\begin{document}
+
+ \begin{frame}
+    \titlepage
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=0.135\linewidth]{KIET LOGO.jpg}
+        \end{center}
+    \end{figure}
+    
+    \begin{note}
+        {Introduce your self}
+    \end{note}
+
+\end{frame}
+
+\begin{frame}[allowframebreaks]
+    \tableofcontents
+\end{frame}
+
+
+
+
+\section{Introduction}
+
+\begin{frame}{Introduction}
+    \begin{itemize}
+        \item  
+
+        \item 
+        
+        \item 
+        
+        \item 
+        
+        \item 
+
+    \end{itemize}
+\end{frame}
+
+
+\section{Motivation}
+
+\begin{frame}{Motivation}
+    \begin{itemize}
+        \item  
+
+        \item 
+        
+        \item 
+        
+        \item 
+        
+        \item 
+
+    \end{itemize}
+\end{frame}
+
+
+\section{Objectives}
+
+\begin{frame}{Objectives}
+    \begin{itemize}
+         
+         \item  
+         
+         \item 
+          
+     \end{itemize}
+    
+\end{frame}
+
+\section{Literature Review}
+ \begin{frame}{Literature Review}
+   \begin{table}[ht]
+\centering
+\resizebox{\textwidth}{!}{\begin{tabular}{rlrrrrrrr}
+\hline
+Study & Type of Images & Number of Cases                                                                             & Method Used                                                     & Accuracy (\%) \\
+Ioannis et al. {[}2{]}      & Chest X-ray    & \begin{tabular}[c]{@{}l@{}}224 COVID-19(+)\\ 700 Pneumonia\\ 504 Healthy\end{tabular}       & VGG-19                                                          & 93.48         \\
+Wang and Wong {[}3{]}       & Chest X-ray    & \begin{tabular}[c]{@{}l@{}}53 COVID-19(+)\\ 5526 COVID-19 (−)\\ 8066 Healthy\end{tabular}   & COVID-Net                                                       & 92.4          \\
+Sethy and Behra {[}4{]}     & Chest X-ray    & \begin{tabular}[c]{@{}l@{}}25 COVID-19(+)\\ 25 COVID-19 (−)\end{tabular}                    & ResNet50+ SVM                                                   & 95.38         \\
+Hemdan et al. {[}5{]}       & Chest X-ray    & \begin{tabular}[c]{@{}l@{}}25 COVID-19(+)\\ 25 Normal\end{tabular}                          & COVIDX-Net                                                      & 90.0          \\
+Narin et al. {[}6{]}        & Chest X-ray    & \begin{tabular}[c]{@{}l@{}}50 COVID-19(+)\\ 50 COVID-19 (−)\end{tabular}                    & \begin{tabular}[c]{@{}l@{}}Deep CNN\\    ResNet-50\end{tabular} & 98            \\
+Ying et al. {[}7{]}         & Chest CT       & \begin{tabular}[c]{@{}l@{}}777 COVID-19(+)\\ 708 Healthy\end{tabular}                       & DRE-Net                                                         & 86            \\
+Wang et al. {[}8{]}         & Chest CT       & \begin{tabular}[c]{@{}l@{}}195 COVID-19(+)\\ 258 COVID-19(−)\end{tabular}                   & M-Inception                                                     & 82.9          \\
+Zheng et al. {[}9{]}        & Chest CT       & \begin{tabular}[c]{@{}l@{}}313 COVID-19(+)\\ 229 COVID-19(−)\end{tabular}                   & UNet+3D Deep Network                                            & 90.8          \\
+Xu et al. {[}10{]}           & Chest CT       & \begin{tabular}[c]{@{}l@{}}219 COVID-19(+)\\ 224 Viral pneumonia\\ 175 Healthy\end{tabular} & ResNet + Location Attention                                     & 86.7                 
+%\hline
+        \end{tabular}}
+     \caption{Existing Approaches for COVID-19 Detection} 
+   \end{table} 
+\end{frame}
+
+\section{Summary of Existing Approaches}
+\begin{frame}{Summary of Existing Approaches}
+  \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=1.0\linewidth]{summary.jpg}
+        \end{center}
+         \caption{Summary of the Existing Approaches for Detection of Covid-19}
+   \end{figure}
+ \end{frame}
+ 
+
+\section{Research Problem Identification}
+\begin{frame}{Research Problem Identification}
+ .
+ 
+\end{frame}
+
+\section{Road Map for the Approach}
+\begin{frame}{Road Map for the Approach}
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=0.6\linewidth]{method.jpg}
+        \end{center}
+        \caption{Road-map for various health diseases}
+    \end{figure}
+   
+ \end{frame}
+ 
+ \section{Proposed Methodology }
+\begin{frame}{Proposed Methodology}
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=0.4\linewidth]{KIET LOGO.jpg}
+        \end{center}
+         \caption{Proposed Methodology }
+    \end{figure}
+ \end{frame}
+ 
+ \section{Proposed Methodology}
+\begin{frame}{Proposed Methodology}
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=0.4\linewidth]{KIET LOGO.jpg}
+        \end{center}
+         \caption{Proposed Methodology  }
+    \end{figure}
+ \end{frame}
+ 
+ \section{Experimental Platforms}
+
+\begin{frame}{Experimental Platforms}
+   \begin{itemize}
+    \item MATLAB
+    \item Python
+    \item LateX
+  \end{itemize} 
+   
+\end{frame}
+
+\section{Research Publications}
+
+\begin{frame}{Research Publications}
+   \begin{itemize}
+        \item 
+  \end{itemize} 
+\end{frame}
+
+
+
+
+\section{References}
+\begin{frame}[allowframebreaks]{References}
+\begin{thebibliography}{100} % 100 is a random guess of the total number of
+%references
+\bibitem{1} Salim, Nareen OM, and Adnan Mohsin Abdulazeez. "Human diseases detection based on machine learning algorithms: A review." International Journal of Science and Business 5, no. 2 (2021): 102-113.
+\bibitem{2} Eleni, Mylona, Margellou Evangelia, Kranidioti Eleftheria, Vlachakos Vasilios, Sypsa Vana, Sakka Vissaria, Balis Evangelos, and Kalomenidis Ioannis. "Clinical features and outcomes of hospitalized COVID-19 patients in a low burden region." Pathogens and Global Health 115, no. 4 (2021): 243-249.
+\bibitem{3} 
+\bibitem{4} 
+\bibitem{5} 
+\bibitem{6}
+\bibitem{7}
+\bibitem{8}
+\bibitem{9} 
+\bibitem{10} 
+
+
+
+\end{thebibliography}
+\end{frame}
+
+    
+
+
+\begin{frame}
+    \begin{center}
+        {\Huge\calligra Thank You}
+    \end{center}
+\end{frame}
+
+\end{document}
